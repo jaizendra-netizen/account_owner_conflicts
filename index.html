@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accountownerconflicts | OneGTMLab</title>
+<meta name="description" content="Elixir Mix task: list accounts that appear with more than one owner in a CSV, with a per owner count of shared accounts.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>account_owner_conflicts</h1>
+<p>Elixir library and Mix task. Give it a CSV of account and owner pairs. It lists the accounts that name two or more owners (conflicts), how many accounts have exactly one owner, and for each owner how many accounts they hold and how many of those are also held by someone else.</p>
+<p>Labels are trimmed and compared case-insensitively; the first spelling seen is the one shown. The same account and owner on two rows counts once, and the number of such repeated rows is reported. Accounts and owners in the conflict list are sorted case-insensitively and owners are joined by " / ". The per-owner table is sorted by conflicting accounts, highest first, then by owner. At most the first 20 conflicts are listed. Percentages have 1 decimal, rounded half up. Extra columns are ignored.</p>
+<p>With --strict the task exits 1 when any conflict exists, otherwise 0 (the sample below is run without --strict). Exit code 2 means the input could not be read or the arguments are wrong: an empty account or owner (the row is named), a missing column, no rows, a missing file or an unknown option.</p>
+<p>What it does not do: it lists where your own file names two owners. It cannot tell which owner is right, it does not change anything and it reads no outside data.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/tool-directory/crm/folk">folk</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">{:account_owner_conflicts, "~&gt; 1.0"}   # in mix.exs deps
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: account, owner. The sample has 13 rows, two of them repeats of an earlier pair (Gamma with a different letter case, alpha with a different letter case). Seven accounts: Alpha, Gamma, Epsilon and Eta have one owner; Beta, Delta and Zeta have two or more, so 3 of 7 accounts (42.9%) are conflicts.</p>
+<pre class="notranslate"><code class="notranslate">$ mix account_owner_conflicts sample.csv
+rows: 13
+repeated rows (same account and owner as an earlier row): 2
+accounts: 7
+owners: 3
+accounts with exactly one owner: 4
+accounts with 2 or more owners (conflicts): 3 (42.9% of accounts)
+per owner (conflicting accounts desc, then owner):
+  Owner B: 4 accounts, 3 also owned by someone else
+  Owner A: 4 accounts, 2 also owned by someone else
+  Owner C: 3 accounts, 2 also owned by someone else
+conflicts:
+  Beta: Owner A / Owner B
+  Delta: Owner A / Owner B / Owner C
+  Zeta: Owner B / Owner C
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">mix test
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/account_owner_conflicts">github.com/jaizendra-netizen/account_owner_conflicts</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

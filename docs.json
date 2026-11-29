@@ -1,0 +1,10 @@
+{
+  "name": "accountownerconflicts",
+  "description": "Elixir Mix task: list accounts that appear with more than one owner in a CSV, with a per owner count of shared accounts.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
